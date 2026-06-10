@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nanimex</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash" class="screen active">
+    <div class="splash-content">
+      <div class="logo-icon">
+        <i class="fas fa-play-circle"></i>
+      </div>
+      <h1 class="logo-text">Nanimex</h1>
+      <p class="logo-sub">Stream Anime Anywhere</p>
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login" class="screen">
+    <div class="login-header">
+      <div class="logo-icon small">
+        <i class="fas fa-play-circle"></i>
+      </div>
+      <h2>Nanimex</h2>
+    </div>
+    
+    <div class="login-tabs">
+      <button class="tab-btn active" onclick="switchTab('user')">User</button>
+      <button class="tab-btn" onclick="switchTab('owner')">Owner</button>
+    </div>
+
+    <!-- User Login -->
+    <div id="user-login" class="login-form active">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="user-username" placeholder="Username" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="user-password" placeholder="Password">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-mobile-alt"></i>
+        <input type="text" id="user-device" placeholder="Device Name">
+      </div>
+      <button class="btn-primary" onclick="loginUser()">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+      <p class="register-link" onclick="showRegister()">Belum punya akun? Daftar</p>
+    </div>
+
+    <!-- Owner Login -->
+    <div id="owner-login" class="login-form">
+      <div class="input-group">
+        <i class="fas fa-crown"></i>
+        <input type="text" id="owner-username" placeholder="Owner Username">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="owner-password" placeholder="Password">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-key"></i>
+        <input type="password" id="owner-code" placeholder="Owner Code">
+      </div>
+      <button class="btn-primary owner" onclick="loginOwner()">
+        <i class="fas fa-crown"></i> Owner Login
+      </button>
+    </div>
+  </div>
+
+  <!-- REGISTER SCREEN -->
+  <div id="register" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="showScreen('login')"><i class="fas fa-arrow-left"></i></button>
+      <h2>Daftar Akun</h2>
+    </div>
+    <div class="register-form">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="reg-username" placeholder="Username">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="reg-email" placeholder="Email">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="reg-password" placeholder="Password">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-mobile-alt"></i>
+        <input type="text" id="reg-device" placeholder="Device Name">
+      </div>
+      <button class="btn-primary" onclick="registerUser()">
+        <i class="fas fa-user-plus"></i> Daftar
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main" class="screen">
+    
+    <!-- HEADER -->
+    <div class="app-header">
+      <div class="header-left">
+        <img id="header-avatar" src="https://via.placeholder.com/40" class="avatar-small" onclick="showScreen('profile')">
+        <div class="header-info">
+          <span class="header-greeting">Selamat datang,</span>
+          <span id="header-username" class="header-name">User</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="coin-badge" onclick="showScreen('shop')">
+          <i class="fas fa-coins"></i>
+          <span id="header-coins">0</span>
+        </div>
+        <button class="notif-btn" onclick="showScreen('notifications')">
+          <i class="fas fa-bell"></i>
+          <span id="notif-badge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="content-area" id="content-area">
+
+      <!-- HOME -->
+      <div id="page-home" class="page active">
+        <!-- Event Banner -->
+        <div class="event-banner" id="event-banner" onclick="showEventDetail()">
+          <div class="event-content">
+            <span class="event-tag">EVENT</span>
+            <h3 id="event-title">Summer Anime Festival</h3>
+            <p id="event-desc">Nonton anime gratis & dapatkan 2x coins!</p>
+          </div>
+          <div class="event-timer" id="event-timer">02:15:30</div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-input" placeholder="Cari anime atau user..." oninput="searchRealTime()">
+        </div>
+
+        <!-- Categories -->
+        <div class="section-title">
+          <span>Kategori</span>
+          <button class="see-all" onclick="showAllCategories()">Lihat Semua</button>
+        </div>
+        <div class="category-scroll" id="category-list">
+          <div class="category-item" onclick="filterCategory('action')">
+            <div class="cat-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+              <i class="fas fa-fist-raised"></i>
+            </div>
+            <span>Action</span>
+          </div>
+          <div class="category-item" onclick="filterCategory('romance')">
+            <div class="cat-icon" style="background: linear-gradient(135deg, #ff9ff3, #f368e0);">
+              <i class="fas fa-heart"></i>
+            </div>
+            <span>Romance</span>
+          </div>
+          <div class="category-item" onclick="filterCategory('isekai')">
+            <div class="cat-icon" style="background: linear-gradient(135deg, #54a0ff, #2e86de);">
+              <i class="fas fa-portal"></i>
+            </div>
+            <span>Isekai</span>
+          </div>
+          <div class="category-item" onclick="filterCategory('comedy')">
+            <div class="cat-icon" style="background: linear-gradient(135deg, #feca57, #ff9f43);">
+              <i class="fas fa-laugh"></i>
+            </div>
+            <span>Comedy</span>
+          </div>
+          <div class="category-item" onclick="filterCategory('horror')">
+            <div class="cat-icon" style="background: linear-gradient(135deg, #5f27cd, #341f97);">
+              <i class="fas fa-ghost"></i>
+            </div>
+            <span>Horror</span>
+          </div>
+        </div>
+
+        <!-- Latest Anime -->
+        <div class="section-title">
+          <span>Anime Terbaru</span>
+          <button class="see-all" onclick="showAllAnime()">Lihat Semua</button>
+        </div>
+        <div class="anime-grid" id="latest-anime">
+          <!-- Anime cards injected by JS -->
+        </div>
+
+        <!-- Recommendations -->
+        <div class="section-title">
+          <span>Rekomendasi</span>
+        </div>
+        <div class="anime-grid" id="recommend-anime">
+          <!-- Anime cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- SEARCH RESULTS -->
+      <div id="page-search" class="page">
+        <div class="search-header">
+          <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i></button>
+          <h3>Hasil Pencarian</h3>
+        </div>
+        <div class="search-tabs">
+          <button class="search-tab active" onclick="switchSearchTab('anime')">Anime</button>
+          <button class="search-tab" onclick="switchSearchTab('user')">User</button>
+        </div>
+        <div id="search-results-anime" class="search-results"></div>
+        <div id="search-results-user" class="search-results hidden"></div>
+      </div>
+
+      <!-- ANIME DETAIL -->
+      <div id="page-detail" class="page">
+        <div class="detail-header">
+          <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i></button>
+          <button class="share-btn" onclick="shareAnime()"><i class="fas fa-share-alt"></i></button>
+        </div>
+        <div class="detail-hero">
+          <img id="detail-poster" src="" class="detail-poster">
+          <div class="detail-overlay">
+            <h2 id="detail-title">Anime Title</h2>
+            <div class="detail-meta">
+              <span id="detail-rating"><i class="fas fa-star"></i> 8.5</span>
+              <span id="detail-year">2024</span>
+              <span id="detail-episodes">12 Eps</span>
+            </div>
+            <div class="detail-tags" id="detail-tags"></div>
+          </div>
+        </div>
+        <div class="detail-info">
+          <p id="detail-synopsis">Synopsis here...</p>
+          <div class="detail-actions">
+            <button class="btn-watch" onclick="watchAnime()">
+              <i class="fas fa-play"></i> Tonton
+            </button>
+            <button class="btn-favorite" onclick="toggleFavorite()">
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="section-title">
+          <span>Daftar Episode</span>
+        </div>
+        <div class="episode-list" id="episode-list"></div>
+      </div>
+
+      <!-- WATCH PAGE -->
+      <div id="page-watch" class="page">
+        <div class="watch-header">
+          <button class="back-btn" onclick="showPage('detail')"><i class="fas fa-arrow-left"></i></button>
+          <span id="watch-title">Episode 1</span>
+        </div>
+        <div class="video-container">
+          <div id="video-player" class="video-player">
+            <iframe id="youtube-embed" src="" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="video-overlay" id="video-overlay">
+            <button class="play-overlay" onclick="togglePlay()">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+        </div>
+        <div class="watch-info">
+          <h3 id="watch-anime-title">Anime Title</h3>
+          <p id="watch-episode-title">Episode 1: Title</p>
+          <div class="watch-stats">
+            <span id="xp-timer"><i class="fas fa-bolt"></i> +<span id="xp-count">0</span> XP</span>
+            <span id="watch-views"><i class="fas fa-eye"></i> 1.2K</span>
+          </div>
+        </div>
+        <div class="watch-actions">
+          <button class="action-btn" onclick="likeEpisode()">
+            <i class="fas fa-thumbs-up"></i> <span id="like-count">0</span>
+          </button>
+          <button class="action-btn" onclick="showComments()">
+            <i class="fas fa-comment"></i> Komentar
+          </button>
+          <button class="action-btn" onclick="downloadEpisode()">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </div>
+        <!-- Comments -->
+        <div class="comments-section" id="comments-section">
+          <div class="section-title">
+            <span>Komentar</span>
+          </div>
+          <div class="comment-input">
+            <img src="https://via.placeholder.com/32" class="avatar-tiny">
+            <input type="text" id="comment-text" placeholder="Tulis komentar..." onkeypress="sendComment(event)">
+            <button onclick="addSticker()"><i class="fas fa-smile"></i></button>
+          </div>
+          <div class="comments-list" id="comments-list"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="page-profile" class="page">
+        <div class="profile-header">
+          <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i></button>
+          <button class="settings-btn" onclick="showScreen('settings')"><i class="fas fa-cog"></i></button>
+        </div>
+        <div class="profile-card">
+          <div class="profile-avatar-container">
+            <img id="profile-avatar" src="https://via.placeholder.com/100" class="profile-avatar">
+            <div class="level-badge" id="profile-level">Lv.1</div>
+          </div>
+          <h2 id="profile-name">Username</h2>
+          <p id="profile-tag" class="user-tag">Newbie</p>
+          <div class="profile-stats">
+            <div class="stat">
+              <span id="stat-xp">0</span>
+              <label>XP</label>
+            </div>
+            <div class="stat">
+              <span id="stat-anime">0</span>
+              <label>Anime</label>
+            </div>
+            <div class="stat">
+              <span id="stat-friends">0</span>
+              <label>Teman</label>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Level Progress -->
+        <div class="level-section">
+          <div class="level-header">
+            <span>Level Progress</span>
+            <span id="level-percent">0%</span>
+          </div>
+          <div class="level-bar">
+            <div class="level-progress" id="level-progress"></div>
+          </div>
+          <p class="level-next" id="level-next">Butuh 100 XP ke level selanjutnya</p>
+        </div>
+
+        <!-- Wallet -->
+        <div class="wallet-card" onclick="showScreen('shop')">
+          <div class="wallet-header">
+            <i class="fas fa-wallet"></i>
+            <span>Dompet</span>
+          </div>
+          <div class="wallet-balance">
+            <span id="wallet-coins">0</span>
+            <span class="coin-label">Coins</span>
+          </div>
+          <div class="wallet-bank">
+            <span class="bank-name">Nanimex Bank</span>
+            <span class="bank-id" id="bank-id">ID: NAN-0001</span>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="section-title">
+          <span>Riwayat Nonton</span>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="page-settings" class="page">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showPage('profile')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Pengaturan</h2>
+        </div>
+        
+        <div class="settings-group">
+          <h3>Akun</h3>
+          <div class="settings-item" onclick="editProfile()">
+            <i class="fas fa-user-edit"></i>
+            <span>Edit Profil</span>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+          <div class="settings-item" onclick="showScreen('shop')">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Toko</span>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Tampilan</h3>
+          <div class="settings-item">
+            <i class="fas fa-moon"></i>
+            <span>Dark Mode</span>
+            <label class="toggle">
+              <input type="checkbox" id="dark-toggle" checked onchange="toggleDark()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-item">
+            <i class="fas fa-bell"></i>
+            <span>Notifikasi</span>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Bahaya</h3>
+          <div class="settings-item danger" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Keluar</span>
+          </div>
+          <div class="settings-item danger" onclick="deleteAccount()">
+            <i class="fas fa-trash"></i>
+            <span>Hapus Akun</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOP -->
+      <div id="page-shop" class="page">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showPage('profile')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Toko</h2>
+          <div class="shop-coins">
+            <i class="fas fa-coins"></i>
+            <span id="shop-coins">0</span>
+          </div>
+        </div>
+
+        <div class="shop-tabs">
+          <button class="shop-tab active" onclick="switchShopTab('borders')">Border</button>
+          <button class="shop-tab" onclick="switchShopTab('banners')">Banner</button>
+          <button class="shop-tab" onclick="switchShopTab('badges')">Badge</button>
+          <button class="shop-tab" onclick="switchShopTab('vip')">VIP</button>
+        </div>
+
+        <div class="shop-content" id="shop-borders">
+          <div class="shop-item" onclick="buyItem('border', 'gold', 5000)">
+            <div class="item-preview border-gold"></div>
+            <h4>Gold Border</h4>
+            <p class="item-price"><i class="fas fa-coins"></i> 5,000</p>
+          </div>
+          <div class="shop-item" onclick="buyItem('border', 'rainbow', 10000)">
+            <div class="item-preview border-rainbow"></div>
+            <h4>Rainbow Border</h4>
+            <p class="item-price"><i class="fas fa-coins"></i> 10,000</p>
+          </div>
+          <div class="shop-item" onclick="buyItem('border', 'fire', 15000)">
+            <div class="item-preview border-fire"></div>
+            <h4>Fire Border</h4>
+            <p class="item-price"><i class="fas fa-coins"></i> 15,000</p>
+          </div>
+        </div>
+
+        <div class="shop-content hidden" id="shop-banners">
+          <div class="shop-item" onclick="buyItem('banner', 'anime', 3000)">
+            <div class="item-preview banner-anime"></div>
+            <h4>Anime Banner</h4>
+            <p class="item-price"><i class="fas fa-coins"></i> 3,000</p>
+          </div>
+          <div class="shop-item" onclick="buyItem('banner', 'neon', 8000)">
+            <div class="item-preview banner-neon"></div>
+            <h4>Neon Banner</h4>
+            <p class="item-price"><i class="fas fa-coins"></i> 8,000</p>
+          </div>
+        </div>
+
+        <div class="shop-content hidden" id="shop-badges">
+          <div class="shop-item" onclick="buyItem('badge', 'verified', 20000)">
+            <div class="item-preview badge-verified">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h4>Verified Badge</h4>
+            <p class="item-price"><i class="fas fa-coins"></i> 20,000</p>
+          </div>
+          <div class="shop-item" onclick="buyItem('badge', 'star', 50000)">
+            <div class="item-preview badge-star">
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>Star Badge</h4>
+            <p class="item-price"><i class="fas fa-coins"></i> 50,000</p>
+          </div>
+        </div>
+
+        <div class="shop-content hidden" id="shop-vip">
+          <div class="vip-card bronze" onclick="buyVIP('bronze', 50000)">
+            <h3>VIP Bronze</h3>
+            <p class="vip-price">Rp 50,000</p>
+            <ul>
+              <li><i class="fas fa-check"></i> No ads</li>
+              <li><i class="fas fa-check"></i> HD quality</li>
+            </ul>
+          </div>
+          <div class="vip-card silver" onclick="buyVIP('silver', 100000)">
+            <h3>VIP Silver</h3>
+            <p class="vip-price">Rp 100,000</p>
+            <ul>
+              <li><i class="fas fa-check"></i> All Bronze features</li>
+              <li><i class="fas fa-check"></i> Early access</li>
+              <li><i class="fas fa-check"></i> Special badge</li>
+            </ul>
+          </div>
+          <div class="vip-card gold" onclick="buyVIP('gold', 250000)">
+            <h3>VIP Gold</h3>
+            <p class="vip-price">Rp 250,000</p>
+            <ul>
+              <li><i class="fas fa-check"></i> All Silver features</li>
+              <li><i class="fas fa-check"></i> 4K quality</li>
+              <li><i class="fas fa-check"></i> Priority support</li>
+            </ul>
+          </div>
+          <div class="vip-card diamond" onclick="buyVIP('diamond', 500000)">
+            <h3>VIP Diamond</h3>
+            <p class="vip-price">Rp 500,000</p>
+            <ul>
+              <li><i class="fas fa-check"></i> All Gold features</li>
+              <li><i class="fas fa-check"></i> Exclusive content</li>
+              <li><i class="fas fa-check"></i> Owner chat access</li>
+            </ul>
+          </div>
+          <div class="vip-card master" onclick="buyVIP('master', 1000000)">
+            <h3>VIP Master</h3>
+            <p class="vip-price">Rp 1,000,000</p>
+            <ul>
+              <li><i class="fas fa-check"></i> All features</li>
+              <li><i class="fas fa-check"></i> Lifetime access</li>
+              <li><i class="fas fa-check"></i> Custom username color</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEED -->
+      <div id="page-feed" class="page">
+        <div class="screen-header">
+          <h2>Komunitas</h2>
+          <button class="new-post-btn" onclick="showNewPost()">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+        <div class="feed-list" id="feed-list"></div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div id="page-notifications" class="page">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Notifikasi</h2>
+        </div>
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+
+      <!-- OWNER PANEL -->
+      <div id="page-owner" class="page">
+        <div class="screen-header">
+          <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Owner Panel</h2>
+          <span class="owner-badge">OWNER</span>
+        </div>
+
+        <div class="owner-stats">
+          <div class="owner-stat">
+            <i class="fas fa-users"></i>
+            <span id="owner-user-count">0</span>
+            <label>Users</label>
+          </div>
+          <div class="owner-stat">
+            <i class="fas fa-film"></i>
+            <span id="owner-anime-count">0</span>
+            <label>Anime</label>
+          </div>
+          <div class="owner-stat">
+            <i class="fas fa-coins"></i>
+            <span id="owner-total-coins">0</span>
+            <label>Total Coins</label>
+          </div>
+        </div>
+
+        <div class="owner-menu">
+          <div class="owner-item" onclick="showUploadAnime()">
+            <i class="fas fa-upload"></i>
+            <span>Upload Anime</span>
+          </div>
+          <div class="owner-item" onclick="showEditEvent()">
+            <i class="fas fa-calendar"></i>
+            <span>Edit Event</span>
+          </div>
+          <div class="owner-item" onclick="showUserList()">
+            <i class="fas fa-users-cog"></i>
+            <span>Kelola User</span>
+          </div>
+          <div class="owner-item" onclick="showEditLevels()">
+            <i class="fas fa-layer-group"></i>
+            <span>Edit Level</span>
+          </div>
+        </div>
+
+        <!-- Upload Form -->
+        <div class="upload-form hidden" id="upload-form">
+          <h3>Upload Anime Baru</h3>
+          <input type="text" id="upload-title" placeholder="Judul Anime">
+          <input type="text" id="upload-poster" placeholder="URL Poster">
+          <textarea id="upload-synopsis" placeholder="Sinopsis"></textarea>
+          <input type="text" id="upload-category" placeholder="Kategori (pisah koma)">
+          <div class="episode-upload">
+            <h4>Episode</h4>
+            <div id="episode-forms">
+              <div class="ep-form">
+                <input type="number" placeholder="Ep" class="ep-num">
+                <input type="text" placeholder="Judul Episode" class="ep-title">
+                <input type="text" placeholder="YouTube URL" class="ep-url">
+              </div>
+            </div>
+            <button onclick="addEpisodeForm()"><i class="fas fa-plus"></i> Tambah Episode</button>
+          </div>
+          <button class="btn-primary" onclick="uploadAnime()">Upload</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav" id="bottom-nav">
+      <button class="nav-item active" onclick="showPage('home')">
+        <i class="fas fa-home"></i>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-item" onclick="showPage('feed')">
+        <i class="fas fa-users"></i>
+        <span>Komunitas</span>
+      </button>
+      <button class="nav-item" onclick="showPage('profile')">
+        <i class="fas fa-user"></i>
+        <span>Profil</span>
+      </button>
+      <button class="nav-item owner-nav hidden" id="owner-nav-btn" onclick="showPage('owner')">
+        <i class="fas fa-crown"></i>
+        <span>Owner</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
